@@ -26,38 +26,48 @@ export interface DoorstopScenario {
 export const BRIEF_CONFIG = {
   brandName: 'BriefKilat',
   // Ganti dengan URL Vercel aplikasi utama BriefKilat Anda
-  appUrl: 'https://briefkilat.vercel.app',
+  appUrl: 'https://briefkilat-app.vercel.app',
   appUrlPlaceholderLabel: '[LINK_VERCEL_APLIKASI]',
-  groupNumber: '[Nomor Kelompok]',
+  groupNumber: '6',
   universityInfo:
-    'Program Studi Hubungan Masyarakat dan Komunikasi Digital, Fakultas Ilmu Sosial, Universitas Negeri Jakarta (2026).',
-  contactEmail: 'kelompok.briefkilat@unj.ac.id',
+    'Program Studi Hubungan Masyarakat dan Komunikasi Digital, Fakultas Ilmu Sosial, Universitas Negeri Jakarta (2025).',
+  contactEmail: '-',
 } as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: '[Nama Lengkap Anggota 1]',
-    nim: '[NIM Anggota 1]',
+    name: 'Hayfa Prayaschita Safitri',
+    nim: '1414425093',
     role: 'Product & PR Strategist',
   },
   {
-    name: '[Nama Lengkap Anggota 2]',
-    nim: '[NIM Anggota 2]',
-    role: 'UI/UX Designer',
+    name: 'Samuel Marshal Airlangga Napituplu',
+    nim: '1414425124',
+    role: 'UI/UX Designer & Frontend Developer',
   },
   {
-    name: '[Nama Lengkap Anggota 3]',
-    nim: '[NIM Anggota 3]',
-    role: 'Frontend Developer',
+    name: 'Nauval AryoTama Wicaksono',
+    nim: '1414425031',
+    role: 'Quality Control',
   },
   {
-    name: '[Nama Lengkap Anggota 4]',
-    nim: '[NIM Anggota 4]',
+    name: 'Aisyah Fauziah Mardhotillah ',
+    nim: '1414425123',
     role: 'Content & Copywriter',
   },
   {
-    name: '[Nama Lengkap Anggota 5]',
-    nim: '[NIM Anggota 5]',
+    name: 'Abimanyu Akusara Fadilah',
+    nim: '1414425051',
+    role: 'QA & Presentation',
+  },
+  {
+    name: 'Julya Azzahra',
+    nim: '1414425068',
+    role: 'QA & Presentation',
+  },
+{
+    name: 'Lisa Olviani',
+    nim: '1414425016',
     role: 'QA & Presentation',
   },
 ];
