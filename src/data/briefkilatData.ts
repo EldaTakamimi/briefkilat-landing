@@ -4,146 +4,144 @@ export interface TeamMember {
   role: string;
 }
 
-export interface DoorstopScenario {
-  id: string;
-  label: string;
-  context: string;
-  coreMessage: string;
-  proofPoints: string[];
-  redLines: string[];
-  trapQuestion: string;
-  bridgePhrase: string;
-  soundbiteQuote: string;
-  durationSeconds: number;
-  wordCount: number;
-}
-
-/**
- * Konfigurasi terpusat BriefKilat.
- * Ganti nilai APP_VERCEL_URL, groupNumber, contactEmail, dan teamMembers
- * sebelum melakukan deploy final ke Vercel.
- */
 export const BRIEF_CONFIG = {
   brandName: 'BriefKilat',
-  // Ganti dengan URL Vercel aplikasi utama BriefKilat Anda
   appUrl: 'https://briefkilat-app.vercel.app',
   appUrlPlaceholderLabel: '[LINK_VERCEL_APLIKASI]',
   groupNumber: '6',
   universityInfo:
-    'Program Studi Hubungan Masyarakat dan Komunikasi Digital, Fakultas Ilmu Sosial, Universitas Negeri Jakarta (2025).',
+    'Program Studi Hubungan Masyarakat dan Komunikasi Digital, Fakultas Ilmu Sosial dan Hukum, Universitas Negeri Jakarta (2025).',
   contactEmail: '-',
 } as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
+  { name: 'Hayfa Prayaschita Safitri', nim: '1414425093', role: 'Product & PR Strategist' },
+  { name: 'Samuel Marshal Airlangga Napitupulu', nim: '1414425124', role: 'UI/UX Designer & Frontend Developer' },
+  { name: 'Nauval AryoTama Wicaksono', nim: '1414425031', role: 'Quality Control' },
+  { name: 'Aisyah Fauziah Mardhotillah', nim: '1414425123', role: 'Content & Copywriter' },
+  { name: 'Abimanyu Akusara Fadilah', nim: '1414425051', role: 'QA & Presentation' },
+  { name: 'Julya Azzahra', nim: '1414425068', role: 'QA & Presentation' },
+  { name: 'Lisa Olviani', nim: '1414425016', role: 'QA & Presentation' },
+];
+
+export type SimStageIndex = 0 | 1 | 2 | 3;
+
+export interface SimStageMeta {
+  index: SimStageIndex;
+  code: string;
+  title: string;
+  shortLabel: string;
+  caption: string;
+}
+
+export const SIM_STAGES: SimStageMeta[] = [
   {
-    name: 'Hayfa Prayaschita Safitri',
-    nim: '1414425093',
-    role: 'Product & PR Strategist',
+    index: 0,
+    code: '01',
+    title: 'Input 30 Detik',
+    shortLabel: '01 · Input 30 Detik',
+    caption: '3 Fakta Kunci & 1 Red Line terkunci dalam hitungan detik.',
   },
   {
-    name: 'Samuel Marshal Airlangga Napituplu',
-    nim: '1414425124',
-    role: 'UI/UX Designer & Frontend Developer',
+    index: 1,
+    code: '02',
+    title: 'Jebakan Wartawan Masuk',
+    shortLabel: '02 · Anti-Jebakan',
+    caption: 'Pertanyaan pancingan angka dibelokkan otomatis lewat Pivot Formula.',
   },
   {
-    name: 'Nauval AryoTama Wicaksono',
-    nim: '1414425031',
-    role: 'Quality Control',
+    index: 2,
+    code: '03',
+    title: 'Contekan 5 Detik (Mode Saku)',
+    shortLabel: '03 · Mode Saku 5s',
+    caption: 'Layar baca cepat kontras tinggi tanpa gangguan tombol.',
   },
   {
-    name: 'Aisyah Fauziah Mardhotillah ',
-    nim: '1414425123',
-    role: 'Content & Copywriter',
-  },
-  {
-    name: 'Abimanyu Akusara Fadilah',
-    nim: '1414425051',
-    role: 'QA & Presentation',
-  },
-  {
-    name: 'Julya Azzahra',
-    nim: '1414425068',
-    role: 'QA & Presentation',
-  },
-{
-    name: 'Lisa Olviani',
-    nim: '1414425016',
-    role: 'QA & Presentation',
+    index: 3,
+    code: '04',
+    title: 'Latihan 15 Detik di Mobil',
+    shortLabel: '04 · Latihan 15s',
+    caption: 'Simulasi timer suara untuk menjaga durasi kutipan tetap tajam.',
   },
 ];
 
-export const TARGET_PERSONAS = [
+export const SIM_KEY_FACTS = [
   {
-    title: 'Staf Media Relations',
-    summary:
-      'Menyusun narasi inti, bukti pendukung, dan daftar pertanyaan sulit untuk dibagikan seketika sebelum sesi doorstop dimulai.',
+    num: '01',
+    text: 'Layanan pulih 100% pukul 08.00 WIB',
+    detail: 'Seluruh kanal akses utama kembali beroperasi normal setelah pemulihan bertahap.',
   },
   {
-    title: 'Sekretaris Perusahaan',
-    summary:
-      'Menjaga konsistensi pernyataan resmi korporasi agar tetap patuh pada koridor tata kelola dan batas hukum.',
+    num: '02',
+    text: 'Data & saldo pengguna aman terenkripsi',
+    detail: 'Verifikasi berlapis memastikan tidak ada kebocoran maupun perubahan saldo.',
   },
   {
-    title: 'Humas Instansi & Kampus',
-    summary:
-      'Mendampingi pimpinan fakultas atau pejabat lembaga saat dicegat awak media di sela agenda resmi atau rilis kebijakan.',
-  },
-  {
-    title: 'Juru Bicara Organisasi',
-    summary:
-      'Membaca pesan utama dan batas larangan dalam tampilan huruf besar kontras tinggi sambil berjalan menuju kerumunan wartawan.',
+    num: '03',
+    text: 'Pemantauan teknis penuh 24 jam',
+    detail: 'Tim keandalan sistem dan auditor independen mengawal stabilitas nonstop.',
   },
 ];
 
-export const DOORSTOP_SCENARIOS: DoorstopScenario[] = [
+export const SIM_RED_LINE = 'Nominal kerugian sebelum audit forensik selesai.';
+
+export interface TrapPattern {
+  id: string;
+  label: string;
+  reporterQuestion: string;
+  pivotBridge: string;
+  anchorReply: string;
+}
+
+export const TRAP_PATTERNS: TrapPattern[] = [
   {
-    id: 'layanan-digital',
-    label: 'Gangguan Layanan',
-    context: 'Wawancara cegat usai rapat koordinasi · Isu gangguan sistem transaksi',
-    coreMessage:
-      'Pemulihan sistem berjalan bertahap sejak pukul 06.30 WIB, dan seluruh dana maupun data pengguna tetap aman serta terlindungi penuh.',
-    proofPoints: [
-      '94% kanal transaksi utama sudah kembali normal dalam 3 jam pertama.',
-      'Tim teknis melakukan pemantauan nonstop 24 jam bersama auditor independen.',
-      'Kompensasi biaya administrasi otomatis berlaku untuk transaksi terdampak.',
-    ],
-    redLines: [
-      'Jangan berspekulasi soal serangan siber sebelum audit forensik rampung.',
-      'Hindari menyebut angka kerugian finansial internal yang belum terverifikasi.',
-      'Jangan menyalahkan vendor pihak ketiga secara terbuka.',
-    ],
-    trapQuestion:
-      'Apakah gangguan pagi ini membuktikan infrastruktur kalian rapuh dan bocor?',
-    bridgePhrase:
-      'Kami memahami kekhawatiran pengguna soal keandalan akses. Yang terpenting saat ini adalah memastikan pemulihan berjalan tuntas dan data tetap aman—',
-    soundbiteQuote:
-      'Pemulihan layanan kini sudah mencapai 94 persen sejak pukul 06.30 WIB, seluruh saldo dan data nasabah aman tanpa pengurangan sepeser pun, dan tim teknis kami mengawal penuh hingga normal 100 persen hari ini.',
-    durationSeconds: 16,
-    wordCount: 36,
+    id: 'spekulasi',
+    label: 'Spekulasi',
+    reporterQuestion: 'Apakah benar ada kelalaian fatal atau kebocoran data di balik insiden ini?',
+    pivotBridge: 'Kami tidak ingin mendahului hasil verifikasi teknis yang sedang berjalan.',
+    anchorReply:
+      'Yang dapat dipastikan, layanan pulih 100% pukul 08.00 WIB dan seluruh data aman terenkripsi.',
   },
   {
-    id: 'kebijakan-kampus',
-    label: 'Kebijakan Publik',
-    context: 'Wawancara cegat di lobi gedung · Isu penyesuaian aturan operasional',
-    coreMessage:
-      'Penyesuaian kebijakan diterapkan bertahap setelah dialog terbuka, dengan skema keringanan penuh bagi kelompok terdampak prioritas.',
-    proofPoints: [
-      'Tiga kali forum dengar pendapat melibatkan perwakilan resmi telah dilaksanakan.',
-      'Kuota beasiswa dan afirmasi operasional justru naik 18% pada tahun anggaran ini.',
-      'Kanal verifikasi ulang dibuka selama 14 hari kerja tanpa biaya tambahan.',
-    ],
-    redLines: [
-      'Jangan menyatakan keputusan bersifat final tanpa ruang banding atau peninjauan.',
-      'Hindari membandingkan kebijakan institusi lain sebagai pembenaran.',
-      'Jangan mengomentari unggahan anonim di media sosial.',
-    ],
-    trapQuestion:
-      'Mengapa kebijakan ini terkesan dipaksakan tanpa mendengarkan suara mahasiswa?',
-    bridgePhrase:
-      'Aspirasi publik justru menjadi bagian dari evaluasi kami sejak awal. Fokus utama kebijakan ini adalah keberlanjutan layanan dan keadilan akses—',
-    soundbiteQuote:
-      'Setelah tiga forum dialog terbuka, penyesuaian ini kami terapkan secara bertahap dengan peningkatan kuota afirmasi sebesar 18 persen serta pembukaan posko verifikasi ulang selama 14 hari kerja bagi yang membutuhkan.',
-    durationSeconds: 15,
-    wordCount: 34,
+    id: 'menyalahkan',
+    label: 'Menyalahkan',
+    reporterQuestion: 'Bukankah ini murni kegagalan tim operasional mengantisipasi lonjakan?',
+    pivotBridge: 'Fokus utama kami bukan mencari pihak yang disalahkan, melainkan pemulihan tuntas.',
+    anchorReply:
+      'Tim kami melakukan pemantauan teknis penuh 24 jam bersama auditor independen.',
+  },
+  {
+    id: 'angka-mentah',
+    label: 'Angka Mentah',
+    reporterQuestion: 'Berapa total kerugian rupiah yang ditanggung perusahaan akibat gangguan ini?',
+    pivotBridge: 'Rekapitulasi nilai finansial masih dalam tahap audit agar akurat di ruang publik.',
+    anchorReply:
+      'Prioritas kami memastikan data & saldo pengguna aman serta layanan berjalan normal kembali.',
+  },
+  {
+    id: 'luar-topik',
+    label: 'Luar Topik',
+    reporterQuestion: 'Bagaimana tanggapan Anda soal rumor pergantian jajaran pimpinan bulan depan?',
+    pivotBridge: 'Isu struktural memiliki jalur penyampaian resmi tersendiri di luar agenda hari ini.',
+    anchorReply:
+      'Hari ini kami fokus menjaga stabilitas layanan dengan pemantauan teknis penuh 24 jam.',
+  },
+];
+
+export const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Input 30 Detik',
+    description: 'Staf humas merangkum 3 fakta kunci & 1 pantangan Red Line sesuai isu.',
+  },
+  {
+    step: '02',
+    title: 'Latihan 15 Detik di Mobil',
+    description: 'Simulasi pertanyaan jebakan ber-timer sebelum tiba di lokasi wawancara.',
+  },
+  {
+    step: '03',
+    title: 'Lirik 5 Detik Sebelum Turun',
+    description: 'Buka Mode Saku kontras tinggi tanpa gangguan tombol sebelum kamera menyala.',
   },
 ];
