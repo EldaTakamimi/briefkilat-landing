@@ -1,0 +1,6 @@
+{
+  "name": "BriefKilat",
+  "description": "Aplikasi web mobile-first untuk menyiapkan juru bicara menghadapi wawancara cegat dalam 60 detik dengan Message House, Bridging, dan Mode Kartu Saku.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
