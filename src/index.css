@@ -1,16 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans JP", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans JP", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
+  :root {
+    --bg-canvas: #08090a;
+    --bg-surface-1: #0f1012;
+    --bg-surface-2: #15171a;
+    --bg-surface-3: #1c1e22;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --text-primary: #f7f8f8;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --accent-indigo: #5e6ad2;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-crimson: #ef4444;
+  }
+
   html {
     font-family: var(--font-sans);
-    color: #f7f8f8;
-    background-color: #08090a;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
     color-scheme: dark;
   }
 
@@ -23,35 +38,79 @@
   }
 }
 
-.linear-card {
-  background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.04) 0%,
-      rgba(255, 255, 255, 0) 100%
-    ),
-    #0f1012;
+.obsidian-surface-1 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0) 100%), #0f1012;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 20px 48px -16px rgba(0, 0, 0, 0.85);
 }
 
-.obsidian-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 75% 60% at 50% 15%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 15%, #000 35%, transparent 100%);
+.obsidian-surface-2 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%), #15171a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 16px 36px -14px rgba(0, 0, 0, 0.78);
 }
 
-@keyframes shimmerSweep {
+.obsidian-surface-3 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%), #1c1e22;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 24px 64px -16px rgba(0, 0, 0, 0.92);
+}
+
+@keyframes conic-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes marquee-left {
   0% {
-    transform: translateX(-120%) skewX(-18deg);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(220%) skewX(-18deg);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.btn-shimmer:hover::after {
-  animation: shimmerSweep 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-conic-beam {
+  animation: conic-spin 8s linear infinite;
+}
+
+.animate-conic-beam-slow {
+  animation: conic-spin 11s linear infinite;
+}
+
+.animate-marquee-left {
+  animation: marquee-left 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 36s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -63,9 +122,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .animate-conic-beam,
+  .animate-conic-beam-slow,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
   }
+
   *,
   *::before,
   *::after {

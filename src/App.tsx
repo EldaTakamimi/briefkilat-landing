@@ -1,80 +1,56 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { LanguageProvider } from './i18n/translations';
+import { AtmosphericBackdrop } from './components/AtmosphericBackdrop';
+import { LandingNavbar } from './components/LandingNavbar';
+import { HeroSection } from './components/HeroSection';
+import { KineticMarqueeStrip } from './components/KineticMarqueeStrip';
+import { ProblemSolutionSection } from './components/ProblemSolutionSection';
+import { LiveSimulationSection } from './components/LiveSimulationSection';
+import { BentoFeaturesSection } from './components/BentoFeaturesSection';
+import { WorkflowSection } from './components/WorkflowSection';
+import { TeamFooterSection } from './components/TeamFooterSection';
 import { CommandMenuModal } from './components/CommandMenuModal';
-import { ExecutiveTeamFooter } from './components/ExecutiveTeamFooter';
-import { HeroStageSection } from './components/HeroStageSection';
-import { Navbar } from './components/Navbar';
-import { SpotlightBentoSection } from './components/SpotlightBentoSection';
-import { WorkflowComparisonSection } from './components/WorkflowComparisonSection';
-import { SimStageIndex } from './data/briefkilatData';
 
-export default function App() {
-  const [commandOpen, setCommandOpen] = useState(false);
-  const [activeStage, setActiveStage] = useState<SimStageIndex>(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+export function App() {
+  const [commandMenuOpen, setCommandMenuOpen] = useState(false);
 
-  // Global ⌘K / Ctrl+K shortcut to open Command Menu
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCommandOpen((prev) => !prev);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandMenuOpen((prev) => !prev);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  // Autonomous 4-Stage Hero App Simulation Loop (~3.5s per stage)
-  useEffect(() => {
-    if (!isAutoPlaying) return;
-
-    const timer = window.setInterval(() => {
-      setActiveStage((prev) => ((prev + 1) % 4) as SimStageIndex);
-    }, 3500);
-
-    return () => window.clearInterval(timer);
-  }, [isAutoPlaying]);
-
-  const handleSelectStageManual = useCallback((stage: SimStageIndex) => {
-    setIsAutoPlaying(false);
-    setActiveStage(stage);
-  }, []);
-
-  const handleToggleAutoPlay = useCallback((force?: boolean) => {
-    if (typeof force === 'boolean') {
-      setIsAutoPlaying(force);
-      return;
-    }
-    setIsAutoPlaying((prev) => !prev);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#08090A] text-[#F7F8F8]">
-      <Navbar onOpenCommandMenu={() => setCommandOpen(true)} />
-
-      <main>
-        <HeroStageSection
-          activeStage={activeStage}
-          onSelectStage={handleSelectStageManual}
-          isAutoPlaying={isAutoPlaying}
-          onToggleAutoPlay={handleToggleAutoPlay}
-        />
-        <SpotlightBentoSection />
-        <WorkflowComparisonSection />
-      </main>
-
-      <ExecutiveTeamFooter />
-
-      <CommandMenuModal
-        open={commandOpen}
-        onClose={() => setCommandOpen(false)}
-        onJumpToStage={handleSelectStageManual}
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <div className="relative min-h-screen overflow-x-clip bg-[#08090A] text-[#F7F8F8]">
+          <AtmosphericBackdrop />
+          <div className="relative z-10">
+            <LandingNavbar />
+            <main>
+              <HeroSection onOpenCommandMenu={() => setCommandMenuOpen(true)} />
+              <KineticMarqueeStrip />
+              <ProblemSolutionSection />
+              <LiveSimulationSection />
+              <BentoFeaturesSection />
+              <WorkflowSection />
+              <TeamFooterSection onOpenCommandMenu={() => setCommandMenuOpen(true)} />
+            </main>
+          </div>
+          <CommandMenuModal
+            open={commandMenuOpen}
+            onClose={() => setCommandMenuOpen(false)}
+          />
+        </div>
+      </LanguageProvider>
+    </MotionConfig>
   );
 }
+
+export default App;
