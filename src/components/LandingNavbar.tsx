@@ -34,7 +34,6 @@ export function LandingNavbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#08090A]/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
-        {/* Zone 1: Single clean wordmark */}
         <a
           href="#overview"
           className="font-display text-lg font-bold tracking-[-0.03em] text-[#F7F8F8] transition-opacity hover:opacity-90 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5E6AD2]"
@@ -42,7 +41,6 @@ export function LandingNavbar() {
           {BRIEF_CONFIG.brandName}
         </a>
 
-        {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary"
           className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#9CA3AF]"
@@ -58,7 +56,6 @@ export function LandingNavbar() {
           ))}
         </nav>
 
-        {/* Zone 3: Language Switcher + Primary Action */}
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="relative" ref={dropdownRef}>
             <button

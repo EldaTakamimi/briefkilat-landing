@@ -39,7 +39,6 @@ export function MagneticCtaButton({ label, className = '' }: MagneticCtaButtonPr
       style={prefersReducedMotion ? undefined : { x: springX, y: springY }}
       className={`group relative inline-flex rounded-[11px] p-[1.5px] overflow-hidden shadow-[0_8px_32px_rgba(94,106,210,0.28)] ${className}`}
     >
-      {/* Rotating 1.5px Conic-Gradient Border Beam */}
       <span
         aria-hidden="true"
         className="animate-conic-beam pointer-events-none absolute left-1/2 top-1/2 h-[260%] w-[260%]"
@@ -55,7 +54,6 @@ export function MagneticCtaButton({ label, className = '' }: MagneticCtaButtonPr
         rel="noopener noreferrer"
         className="relative z-10 inline-flex min-h-[44px] items-center gap-2 overflow-hidden rounded-[9.5px] bg-[#F7F8F8] px-5 py-2.5 text-sm font-semibold text-[#08090A] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-colors hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E6AD2]"
       >
-        {/* Internal Hover Shimmer Sweep */}
         {!prefersReducedMotion && (
           <span
             aria-hidden="true"

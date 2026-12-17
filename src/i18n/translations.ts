@@ -32,6 +32,7 @@ export interface TranslationSchema {
     languageAria: string;
   };
   hero: {
+    eyebrow: string;
     tagline: string;
     headline: string;
     highlightPhrase: string;
@@ -201,7 +202,7 @@ export interface TranslationSchema {
 export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
   id: {
     meta: {
-      title: 'BriefKilat — Contekan 5 Detik & Jurus Anti-Jebakan Juru Bicara',
+      title: 'BriefKilat — Contekan 5 Detik & Jurus Anti-Jebakan Juru Bicara (Kelompok 1 UNJ)',
     },
     nav: {
       overview: 'Ringkasan',
@@ -213,6 +214,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       languageAria: 'Pilih bahasa antarmuka',
     },
     hero: {
+      eyebrow: 'Kelompok 1 UNJ',
       tagline: 'Contekan 5 Detik & Jurus Anti-Jebakan Juru Bicara',
       headline: 'Jangan Hafal Naskah. Kuasai Panggung Media dalam 5 Detik.',
       highlightPhrase: '5 Detik',
@@ -430,11 +432,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       ],
     },
     team: {
-      kicker: 'Kelompok 6 · Universitas Negeri Jakarta',
+      kicker: 'Kelompok 1 · Universitas Negeri Jakarta',
       title: 'Dikembangkan oleh mahasiswa Humas & Komunikasi Digital UNJ.',
       subtitle:
         'Kolaborasi riset strategi komunikasi krisis, desain antarmuka presisi, dan pengujian pengalaman pengguna.',
-      groupLabel: 'Kelompok 6',
+      groupLabel: 'Kelompok 1',
     },
     finale: {
       title: 'Siap tampil tenang di depan kamera?',
@@ -442,7 +444,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
         'Buka aplikasi BriefKilat langsung dari peramban ponsel atau desktop tanpa instalasi dan tanpa akun.',
       primaryCta: 'Coba Aplikasi',
       commandBtn: 'Menu Perintah (⌘K)',
-      footerNote: '© 2025 BriefKilat · Proyek Inovasi Komunikasi Digital',
+      footerNote: '© 2025 BriefKilat · Proyek Kelompok 1 UNJ',
     },
     commandMenu: {
       placeholder: 'Cari bagian, ganti bahasa, atau salin contoh brief...',
@@ -459,7 +461,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
 
   en: {
     meta: {
-      title: 'BriefKilat — 5-Second Cue Cards & Anti-Trap Pivots for Spokespersons',
+      title: 'BriefKilat — 5-Second Cue Cards & Anti-Trap Pivots (Group 1 UNJ)',
     },
     nav: {
       overview: 'Overview',
@@ -471,6 +473,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       languageAria: 'Select interface language',
     },
     hero: {
+      eyebrow: 'Group 1 UNJ',
       tagline: '5-Second Cue Cards & Anti-Trap Pivots for Spokespersons',
       headline: 'Don’t Memorize Scripts. Command the Media Stage in 5 Seconds.',
       highlightPhrase: '5 Seconds',
@@ -688,11 +691,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       ],
     },
     team: {
-      kicker: 'Group 6 · Universitas Negeri Jakarta',
+      kicker: 'Group 1 · Universitas Negeri Jakarta',
       title: 'Built by Public Relations & Digital Communication students at UNJ.',
       subtitle:
         'Combining crisis communication strategy, precision interface design, and rigorous quality assurance.',
-      groupLabel: 'Group 6',
+      groupLabel: 'Group 1',
     },
     finale: {
       title: 'Ready to stay calm in front of every camera?',
@@ -700,7 +703,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
         'Launch the BriefKilat web app directly in any mobile or desktop browser with zero sign-up.',
       primaryCta: 'Try App',
       commandBtn: 'Command Menu (⌘K)',
-      footerNote: '© 2025 BriefKilat · Digital PR Innovation Project',
+      footerNote: '© 2025 BriefKilat · Group 1 UNJ Project',
     },
     commandMenu: {
       placeholder: 'Jump to section, switch language, or copy sample brief...',
@@ -717,7 +720,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
 
   ru: {
     meta: {
-      title: 'BriefKilat — Шпаргалка за 5 секунд и защита от каверзных вопросов для спикеров',
+      title: 'BriefKilat — Шпаргалка за 5 секунд и защита от вопросов (Группа 1 UNJ)',
     },
     nav: {
       overview: 'Обзор',
@@ -729,6 +732,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       languageAria: 'Выбрать язык интерфейса',
     },
     hero: {
+      eyebrow: 'Группа 1 UNJ',
       tagline: 'Шпаргалка за 5 секунд и защита от каверзных вопросов для спикеров',
       headline: 'Не заучивайте текст. Управляйте повесткой перед камерами за 5 секунд.',
       highlightPhrase: '5 секунд',
@@ -946,11 +950,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       ],
     },
     team: {
-      kicker: 'Группа 6 · Universitas Negeri Jakarta',
+      kicker: 'Группа 1 · Universitas Negeri Jakarta',
       title: 'Разработано студентами факультета PR и цифровых коммуникаций UNJ.',
       subtitle:
-        'Синтез антикризисных коммуникаций, точного интерфейсного дизайна и контроля качества.',
-      groupLabel: 'Группа 6',
+        'Проект Группы 1: синтез антикризисных коммуникаций, точного интерфейсного дизайна и контроля качества.',
+      groupLabel: 'Группа 1',
     },
     finale: {
       title: 'Готовы сохранять спокойствие перед любой камерой?',
@@ -958,7 +962,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
         'Откройте веб-приложение BriefKilat прямо в браузере смартфона или ПК — без установки и регистрации.',
       primaryCta: 'Открыть приложение',
       commandBtn: 'Командное меню (⌘K)',
-      footerNote: '© 2025 BriefKilat · Проект цифровых коммуникаций',
+      footerNote: '© 2025 BriefKilat · Проект Группы 1 UNJ',
     },
     commandMenu: {
       placeholder: 'Перейти к разделу, сменить язык или скопировать бриф...',
@@ -975,7 +979,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
 
   ja: {
     meta: {
-      title: 'BriefKilat — 広報・スポークスマンのための5秒カンペ＆誘導質問対策ツール',
+      title: 'BriefKilat — 5秒カンペ＆誘導質問対策ツール（第1グループ UNJ）',
     },
     nav: {
       overview: '概要',
@@ -987,6 +991,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       languageAria: '表示言語を選択',
     },
     hero: {
+      eyebrow: '第1グループ UNJ',
       tagline: '広報・スポークスマンのための5秒カンペ＆誘導質問対策ツール',
       headline: '原稿の丸暗記は不要。わずか5秒でメディア対応の主導権を握る。',
       highlightPhrase: '5秒',
@@ -1199,17 +1204,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       ],
     },
     team: {
-      kicker: '第6グループ · Universitas Negeri Jakarta',
+      kicker: '第1グループ · Universitas Negeri Jakarta',
       title: 'ジャカルタ国立大学（UNJ）広報・デジタルコミュニケーション専攻の学生が開発。',
       subtitle: '危機管理広報の実践理論、精密なUI設計、徹底した品質検証を結集しました。',
-      groupLabel: '第6グループ',
+      groupLabel: '第1グループ',
     },
     finale: {
       title: 'カメラの前でも、落ち着いて対応する準備は整いましたか？',
       subtitle: 'インストールやアカウント登録は不要。スマートフォンやPCのブラウザから今すぐ起動できます。',
       primaryCta: 'アプリを試す',
       commandBtn: 'コマンドメニュー (⌘K)',
-      footerNote: '© 2025 BriefKilat · デジタル広報イノベーションプロジェクト',
+      footerNote: '© 2025 BriefKilat · 第1グループ UNJ プロジェクト',
     },
     commandMenu: {
       placeholder: 'セクション移動、言語切替、サンプルブリーフのコピー...',
@@ -1226,7 +1231,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
 
   zh: {
     meta: {
-      title: 'BriefKilat — 发言人5秒速览提示卡与记者陷阱应答策略工具',
+      title: 'BriefKilat — 发言人5秒速览提示卡与陷阱应答工具（UNJ 第1组）',
     },
     nav: {
       overview: '概览',
@@ -1238,6 +1243,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       languageAria: '选择界面语言',
     },
     hero: {
+      eyebrow: 'UNJ 第1组',
       tagline: '发言人5秒速览提示卡与记者陷阱应答策略工具',
       headline: '无需死记硬背。5秒掌控媒体采访全局。',
       highlightPhrase: '5秒',
@@ -1437,17 +1443,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSchema> = {
       ],
     },
     team: {
-      kicker: '第6小组 · 雅加达国立大学 (UNJ)',
+      kicker: '第1组 · 雅加达国立大学 (UNJ)',
       title: '由雅加达国立大学（UNJ）公共关系与数字传播专业学生打造。',
       subtitle: '融合危机公关策略研究、精密交互设计与全流程质量控制实践。',
-      groupLabel: '第6小组',
+      groupLabel: '第1组',
     },
     finale: {
       title: '准备好在镜头前从容镇定地发声了吗？',
       subtitle: '无需下载安装或注册账号，直接在手机或电脑浏览器中开启 BriefKilat。',
       primaryCta: '立即体验应用',
       commandBtn: '命令面板 (⌘K)',
-      footerNote: '© 2025 BriefKilat · 数字公关创新实践项目',
+      footerNote: '© 2025 BriefKilat · 第1组 UNJ 数字公关创新项目',
     },
     commandMenu: {
       placeholder: '搜索页面板块、切换语言或复制示例简报...',

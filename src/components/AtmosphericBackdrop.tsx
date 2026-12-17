@@ -71,7 +71,7 @@ export function AtmosphericBackdrop() {
         }}
       />
 
-      {/* Two Slow-Drifting Ambient Aurora Orbs (16s transform loop) */}
+      {/* Two Slow-Drifting Ambient Aurora Orbs */}
       <motion.div
         animate={
           prefersReducedMotion
@@ -107,7 +107,7 @@ export function AtmosphericBackdrop() {
         className="absolute -right-24 top-48 h-[400px] w-[400px] rounded-full"
       />
 
-      {/* Base Architectural 48px Crosshair Grid masked smoothly toward viewport edges */}
+      {/* Architectural 48px Crosshair Grid */}
       <div
         className="absolute inset-0"
         style={{
@@ -161,7 +161,6 @@ export function AtmosphericBackdrop() {
         </svg>
       </div>
 
-      {/* Cursor-Brightened Crosshair Grid Overlay */}
       {!prefersReducedMotion && (
         <motion.div
           className="absolute inset-0"
@@ -176,7 +175,7 @@ export function AtmosphericBackdrop() {
         </motion.div>
       )}
 
-      {/* 18 Ambient Rising 2px Micro-Particles */}
+      {/* 18 Rising Micro-Particles */}
       <div className="absolute inset-0">
         {PARTICLES.map((p) => (
           <motion.span
@@ -206,7 +205,7 @@ export function AtmosphericBackdrop() {
         ))}
       </div>
 
-      {/* Tactile Anodized Micro-Grain Inline SVG Overlay */}
+      {/* Tactile Anodized Micro-Grain Overlay */}
       <svg className="absolute inset-0 h-full w-full opacity-[0.035]" xmlns="http://www.w3.org/2000/svg">
         <filter id="briefkilat-anodized-noise">
           <feTurbulence
